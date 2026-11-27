@@ -1,10 +1,12 @@
 # Tank Replenish
 
-![Package logo](https://github.com/Rahulchaube1/blyx-tank-replenish/raw/v0.1.1/editor/icon.png)
+![Kori bustard](https://github.com/Rahulchaube1/blyx-tank-replenish/raw/v0.1.2/editor/icon.png)
 
 Request a refill below a low-water mark and close the order only after level recovery.
 
-Logistics, utilities and production · framework · 0.1.1
+Logistics, utilities and production · framework · 0.1.2
+
+Framework bird: Kori bustard.
 
 ## Drive the workflow
 
@@ -38,11 +40,11 @@ Run `blyxc native-run main.blyx` to reproduce `expected.txt`. Run `blyxc native-
 ## Try the published project
 
 ```sh
-nest demo tank_replenish@0.1.1
+nest demo tank_replenish@0.1.2
 blyxc native-run tank_replenish-demo/main.blyx
 ```
 
-Install with `nest add tank_replenish@0.1.1` and import `vendor::tank_replenish::tank_replenish`.
+Install with `nest add tank_replenish@0.1.2` and import `vendor::tank_replenish::tank_replenish`.
 
 Maintained by Rahul Chaube. [Blyx](https://www.blyx-lang.space) · [GitHub](https://github.com/Rahulchaube1) · [LinkedIn](https://www.linkedin.com/in/rahulchaube1) · [Sponsor](https://github.com/sponsors/Rahulchaube1)
 
