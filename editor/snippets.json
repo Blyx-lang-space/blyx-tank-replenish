@@ -1,0 +1,27 @@
+{
+  "tank_replenish_start": {
+    "prefix": "tank_replenish_start",
+    "body": "tank_replenish_start()",
+    "description": "Tank Replenish \u00b7 Request a refill below a low-water mark and close the order only after level recovery."
+  },
+  "tank_replenish_step": {
+    "prefix": "tank_replenish_step",
+    "body": "tank_replenish_step(${1:snapshot}, ${2:event}, ${3:value})",
+    "description": "Tank Replenish \u00b7 Request a refill below a low-water mark and close the order only after level recovery."
+  },
+  "tank_replenish_command": {
+    "prefix": "tank_replenish_command",
+    "body": "tank_replenish_command(${1:snapshot})",
+    "description": "Tank Replenish \u00b7 Request a refill below a low-water mark and close the order only after level recovery."
+  },
+  "tank_replenish_replay": {
+    "prefix": "tank_replenish_replay",
+    "body": "tank_replenish_replay(${1:events}, ${2:values})",
+    "description": "Tank Replenish \u00b7 Request a refill below a low-water mark and close the order only after level recovery."
+  },
+  "Import tank_replenish": {
+    "prefix": "use_tank_replenish",
+    "body": "use vendor::tank_replenish::tank_replenish;",
+    "description": "Import the installed Tank Replenish module"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "name": "blyx-tank-replenish",
+  "displayName": "Tank Replenish for Blyx",
+  "publisher": "RahulChaube",
+  "version": "0.1.1",
+  "description": "Request a refill below a low-water mark and close the order only after level recovery.",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Snippets"
+  ],
+  "icon": "icon.png",
+  "homepage": "https://nest.blyx-lang.space/packages/tank_replenish.html",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Rahulchaube1/blyx-tank-replenish.git"
+  },
+  "contributes": {
+    "snippets": [
+      {
+        "language": "blyx",
+        "path": "./snippets.json"
+      }
+    ]
+  }
+}
