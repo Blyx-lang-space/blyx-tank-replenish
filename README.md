@@ -4,7 +4,7 @@
 
 Request a refill below a low-water mark and close the order only after level recovery.
 
-Logistics, utilities and production · framework · 0.1.2
+Logistics, utilities and production · framework · 0.1.3
 
 Framework bird: Kori bustard.
 
@@ -50,3 +50,20 @@ blyxc native-run tank_replenish-demo/main.blyx
 Install with `nest add tank_replenish@0.1.2` and import `vendor::tank_replenish::tank_replenish`.
 
 Maintained by Rahul Chaube. [Blyx](https://www.blyx-lang.space) · [GitHub](https://github.com/Rahulchaube1) · [LinkedIn](https://www.linkedin.com/in/rahulchaube1) · [Sponsor](https://github.com/sponsors/Rahulchaube1)
+
+<!-- blyx-installation-check -->
+## Check the installation
+
+After extracting the Nest archive, run this command from the directory containing `vendor/`. The check uses the Blyx 0.2.3 general native toolchain.
+
+```sh
+blyxc native-run vendor/tank_replenish/verify_install.blyx
+```
+
+On success it prints `tank_replenish: installation checks passed` and exits with status 0. A failure prints its check number and description on standard error and exits with status 1. The cases exercise the package's state transitions, rejected inputs and replay.
+
+To call the 14 checks from your own Blyx test program, import `vendor::tank_replenish::verification` and call `tank_replenish_verify_install()`. The function returns zero on success or the first failed check number. Pass the number to `tank_replenish_check_name(code)` to retrieve the description.
+
+The [Blyx framework editor source](https://github.com/Rahulchaube1/blyxxxx/tree/framework-editors-2026.12/editors/frameworks) also documents the editor editions.
+
+<!-- /blyx-installation-check -->

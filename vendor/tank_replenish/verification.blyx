@@ -1,0 +1,56 @@
+// Return zero on success or the one-based number of the first failed installation check.
+use std::cli;
+use tank_replenish;
+
+pub fn tank_replenish_verify_install() -> i64 {
+    let mut state = tank_replenish_start();
+    state = tank_replenish_step(state, "low", 4.0);
+    if (tank_replenish_command(state)) != "set_low_mark" { return 1; }
+    state = tank_replenish_step(state, "level", 3.0);
+    if (tank_replenish_command(state)) != "place_refill" { return 2; }
+    state = tank_replenish_step(state, "level", 2.0);
+    if (tank_replenish_command(state)) != "await_delivery" { return 3; }
+    state = tank_replenish_step(state, "level", 6.0);
+    if (tank_replenish_command(state)) != "close_refill" { return 4; }
+    if (len(tank_replenish_step([], "bad", 0.0))) != 0 { return 5; }
+    if (tank_replenish_command(tank_replenish_step(tank_replenish_start(), "unrecognized", 0.0))) != "reject" { return 6; }
+    if (len(tank_replenish_replay(args_new(), [1]))) != 0 { return 7; }
+    let mut events = args_new();
+    events = args_push(events, "low");
+    events = args_push(events, "level");
+    events = args_push(events, "level");
+    events = args_push(events, "level");
+    if (tank_replenish_command(tank_replenish_replay(events, [4, 3, 2, 6]))) != "close_refill" { return 8; }
+    let branch_0 = tank_replenish_step([0, 0, 0], "low", 1.0);
+    if (at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && tank_replenish_command(branch_0) == "set_low_mark") != true { return 9; }
+    let branch_1 = tank_replenish_step([1, 1, 0], "level", 0.0);
+    if (at(branch_1, 0) == 2.0 && at(branch_1, 1) == 1.0 && tank_replenish_command(branch_1) == "place_refill") != true { return 10; }
+    let branch_2 = tank_replenish_step([1, 0, 0], "level", 0.0);
+    if (at(branch_2, 0) == 1.0 && at(branch_2, 1) == 0.0 && tank_replenish_command(branch_2) == "record_level") != true { return 11; }
+    let branch_3 = tank_replenish_step([2, 1, 0], "level", 0.0);
+    if (at(branch_3, 0) == 2.0 && at(branch_3, 1) == 1.0 && tank_replenish_command(branch_3) == "await_delivery") != true { return 12; }
+    let branch_4 = tank_replenish_step([2, 0, 0], "level", 0.0);
+    if (at(branch_4, 0) == 1.0 && at(branch_4, 1) == 0.0 && tank_replenish_command(branch_4) == "close_refill") != true { return 13; }
+    let branch_5 = tank_replenish_step([2, 0, 0], "cancel", 0.0);
+    if (at(branch_5, 0) == 1.0 && at(branch_5, 1) == 0.0 && tank_replenish_command(branch_5) == "cancel_refill") != true { return 14; }
+    0
+}
+
+// Describe a failing installation check without writing to standard output.
+pub fn tank_replenish_check_name(code: i64) -> str {
+    if code == 1 { return "low 4.0: set_low_mark"; }
+    if code == 2 { return "level 3.0: place_refill"; }
+    if code == 3 { return "level 2.0: await_delivery"; }
+    if code == 4 { return "level 6.0: close_refill"; }
+    if code == 5 { return "len(tank_replenish_step([], \"bad\", 0.0))"; }
+    if code == 6 { return "tank_replenish_command(tank_replenish_step(tank_replenish_start(), \"unrecognized\", 0.0))"; }
+    if code == 7 { return "len(tank_replenish_replay(args_new(), [1]))"; }
+    if code == 8 { return "tank_replenish_command(tank_replenish_replay(events, [4, 3, 2, 6]))"; }
+    if code == 9 { return "at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && tank_replenish_command(branch_0) == \"set_low_mark\""; }
+    if code == 10 { return "at(branch_1, 0) == 2.0 && at(branch_1, 1) == 1.0 && tank_replenish_command(branch_1) == \"place_refill\""; }
+    if code == 11 { return "at(branch_2, 0) == 1.0 && at(branch_2, 1) == 0.0 && tank_replenish_command(branch_2) == \"record_level\""; }
+    if code == 12 { return "at(branch_3, 0) == 2.0 && at(branch_3, 1) == 1.0 && tank_replenish_command(branch_3) == \"await_delivery\""; }
+    if code == 13 { return "at(branch_4, 0) == 1.0 && at(branch_4, 1) == 0.0 && tank_replenish_command(branch_4) == \"close_refill\""; }
+    if code == 14 { return "at(branch_5, 0) == 1.0 && at(branch_5, 1) == 0.0 && tank_replenish_command(branch_5) == \"cancel_refill\""; }
+    ""
+}
