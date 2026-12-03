@@ -1,0 +1,13 @@
+use std::cli;
+use tank_replenish;
+use batch;
+
+fn main() {
+    let first = tank_replenish_replay_chunk(tank_replenish_start(), args_push(args_push(args_new(), "low"), "unrecognized"), [4.0, 0]);
+    let checkpoint = tank_replenish_resume(first);
+    let tail = tank_replenish_replay_chunk(checkpoint, args_push(args_push(args_push(args_new(), "level"), "level"), "level"), [3.0, 2.0, 6.0]);
+    println!("Accepted events before retry");
+    println!(at(first, 1));
+    println!(tank_replenish_command(checkpoint));
+    println!(tank_replenish_command(tank_replenish_resume(tail)));
+}
